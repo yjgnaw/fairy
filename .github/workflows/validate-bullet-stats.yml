@@ -1,0 +1,162 @@
+name: Validate Bullet Stats Pipeline
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "tools/train/bullet/**"
+  push:
+    branches: [ "main" ]
+    paths:
+      - "tools/train/bullet/**"
+
+jobs:
+  validate-stats:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [normal, dry-run]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create synthetic self-play samples
+        run: |
+          mkdir -p data/ci
+          cat > data/ci/selfplay_engine.jsonl << 'EOF'
+          {"game_id":"g1","ply":0,"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","score_cp":12,"result":0.5,"policy":{"e2e4":120,"d2d4":80}}
+          {"ply":1,"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1","score_cp":8,"result":0.5,"policy":[["e7e5",50],["c7c5",20]]}
+          EOF
+
+          cat > data/ci/game_results.jsonl << 'EOF'
+          {"game_id":"g1","result":1.0}
+          EOF
+
+      - name: Run pipeline with stats-json (${{ matrix.mode }})
+        run: |
+          CMD=(
+            python tools/train/bullet/run_selfplay_pipeline.py
+            --input data/ci/selfplay_engine.jsonl
+            --results data/ci/game_results.jsonl
+            --work-dir data/ci
+            --bullet-output data/ci/bullet_train.txt
+            --policy-output data/ci/policy_train.jsonl
+            --stats-json data/ci/pipeline_stats.json
+          )
+          if [ "${{ matrix.mode }}" = "dry-run" ]; then
+            CMD+=(--dry-run)
+          fi
+          "${CMD[@]}"
+
+      - name: Validate stats JSON shape
+        run: |
+          python tools/train/bullet/validate_stats_json.py --input data/ci/pipeline_stats.json
+
+      - name: Validate mode-specific outputs
+        run: |
+          python - << 'PY'
+          import json
+          from pathlib import Path
+
+          mode = "${{ matrix.mode }}"
+          stats = json.loads(Path("data/ci/pipeline_stats.json").read_text(encoding="utf-8"))
+
+          bullet_path = Path("data/ci/bullet_train.txt")
+          policy_path = Path("data/ci/policy_train.jsonl")
+
+          if mode == "dry-run":
+              assert stats.get("dry_run") is True
+              assert stats.get("bullet_output") is None
+              assert stats.get("policy_output") is None
+              assert not bullet_path.exists()
+              assert not policy_path.exists()
+          else:
+              assert stats.get("dry_run") is False
+              assert isinstance(stats.get("bullet_output"), str)
+              assert isinstance(stats.get("policy_output"), str)
+              assert bullet_path.exists()
+              assert policy_path.exists()
+
+          print(f"mode-specific checks passed for: {mode}")
+          PY
+
+      - name: Validate schema metadata basics
+        run: |
+          python - << 'PY'
+          import json
+          from pathlib import Path
+
+          schema = json.loads(Path("tools/train/bullet/stats-schema.json").read_text(encoding="utf-8"))
+          stats = json.loads(Path("data/ci/pipeline_stats.json").read_text(encoding="utf-8"))
+
+          assert schema.get("$schema") is not None
+          assert schema.get("type") == "object"
+          assert stats.get("schema_version") == 1
+          print("schema metadata checks passed")
+          PY
+
+          - name: Build artifact manifest (${{ matrix.mode }})
+          if: always()
+          run: |
+            python - << 'PY'
+            import hashlib
+            import json
+            from pathlib import Path
+            from datetime import datetime, timezone
+
+            mode = "${{ matrix.mode }}"
+            candidates = [
+              Path("data/ci/selfplay_engine.jsonl"),
+              Path("data/ci/game_results.jsonl"),
+              Path("data/ci/pipeline_stats.json"),
+              Path("data/ci/bullet_train.txt"),
+              Path("data/ci/policy_train.jsonl"),
+            ]
+            candidates.extend(sorted(Path("data/ci").glob("*.stats.json")))
+
+            files = []
+            for p in candidates:
+              if not p.exists() or not p.is_file():
+                continue
+              b = p.read_bytes()
+              files.append({
+                "path": str(p).replace("\\", "/"),
+                "size_bytes": len(b),
+                "sha256": hashlib.sha256(b).hexdigest(),
+              })
+
+            manifest = {
+              "schema_version": 1,
+              "workflow": "validate-bullet-stats",
+              "mode": mode,
+              "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+              "files": files,
+            }
+
+            out = Path("data/ci/artifact_manifest.json")
+            out.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+            print(f"wrote {out}")
+            PY
+
+      - name: Upload pipeline artifacts (${{ matrix.mode }})
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bullet-stats-${{ matrix.mode }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            data/ci/artifact_manifest.json
+            data/ci/selfplay_engine.jsonl
+            data/ci/game_results.jsonl
+            data/ci/pipeline_stats.json
+            data/ci/*.stats.json
+            data/ci/bullet_train.txt
+            data/ci/policy_train.jsonl

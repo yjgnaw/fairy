@@ -1,0 +1,11 @@
+{
+  "read":2,
+  "kept":2,
+  "skipped":0,
+  "invalid_json":0,
+  "invalid_fields":0,
+  "low_policy_mass":0,
+  "dry_run":false,
+  "bullet_output":"D:\\char10_t\\github\\fairy\\data\\ci\\bullet_train.txt",
+  "policy_output":"D:\\char10_t\\github\\fairy\\data\\ci\\policy_train.jsonl"
+}

@@ -1,0 +1,2 @@
+{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","score_cp":12,"result":1.0,"policy_sparse":[[804,0.4],[877,0.6]],"policy_size":4672,"game_id":"g1","ply":0}
+{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1","score_cp":8,"result":0.5,"policy_sparse":[[3658,0.2857142857142857],[3804,0.7142857142857143]],"policy_size":4672,"ply":1}

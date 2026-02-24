@@ -1,0 +1,12 @@
+[package]
+name = "fairy_bullet_trainer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bullet_lib = { git = "https://github.com/jw1912/bullet", package = "bullet_lib" }
+
+[features]
+default = []
+cpu = ["bullet_lib/cpu"]
+hip = ["bullet_lib/hip"]

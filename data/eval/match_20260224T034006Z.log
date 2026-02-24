@@ -1,0 +1,23 @@
+Started game 1 of 4 (pretrain_candidate vs pretrain_baseline)
+Finished game 1 (pretrain_candidate vs pretrain_baseline): 1/2-1/2 {Draw by 3-fold repetition}
+Score of pretrain_candidate vs pretrain_baseline: 0 - 0 - 1  [0.500] 1
+Started game 2 of 4 (pretrain_baseline vs pretrain_candidate)
+Finished game 2 (pretrain_baseline vs pretrain_candidate): 1/2-1/2 {Draw by 3-fold repetition}
+Score of pretrain_candidate vs pretrain_baseline: 0 - 0 - 2  [0.500] 2
+Started game 3 of 4 (pretrain_candidate vs pretrain_baseline)
+Finished game 3 (pretrain_candidate vs pretrain_baseline): 1/2-1/2 {Draw by 3-fold repetition}
+Score of pretrain_candidate vs pretrain_baseline: 0 - 0 - 3  [0.500] 3
+Started game 4 of 4 (pretrain_baseline vs pretrain_candidate)
+Finished game 4 (pretrain_baseline vs pretrain_candidate): 1/2-1/2 {Draw by 3-fold repetition}
+Score of pretrain_candidate vs pretrain_baseline: 0 - 0 - 4  [0.500] 4
+...      pretrain_candidate playing White: 0 - 0 - 2  [0.500] 2
+...      pretrain_candidate playing Black: 0 - 0 - 2  [0.500] 2
+...      White vs Black: 0 - 0 - 4  [0.500] 4
+Elo difference: 0.0 +/- 0.0, LOS: nan %, DrawRatio: 100.0 %
+SPRT: llr 0 (0.0%), lbound -inf, ubound inf
+
+Player: pretrain_candidate
+   "Draw by 3-fold repetition": 4
+Player: pretrain_baseline
+   "Draw by 3-fold repetition": 4
+Finished match

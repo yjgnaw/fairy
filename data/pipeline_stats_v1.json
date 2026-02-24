@@ -1,0 +1,29 @@
+{
+  "schema_version":1,
+  "input":"D:\\char10_t\\github\\fairy\\data\\selfplay_engine.jsonl",
+  "results":"D:\\char10_t\\github\\fairy\\data\\game_results.jsonl",
+  "dry_run":false,
+  "bullet_output":"D:\\char10_t\\github\\fairy\\data\\bullet_train_pipeline5.txt",
+  "policy_output":"D:\\char10_t\\github\\fairy\\data\\policy_train_pipeline5.jsonl",
+  "backfill_stats":{
+    "read":2,
+    "kept":2,
+    "updated":1,
+    "missing_game_id":1,
+    "missing_outcomes":0,
+    "invalid_json":0,
+    "dry_run":false,
+    "output":"D:\\char10_t\\github\\fairy\\data\\selfplay_engine.backfilled.jsonl"
+  },
+  "bridge_stats":{
+    "read":2,
+    "kept":2,
+    "skipped":0,
+    "invalid_json":0,
+    "invalid_fields":0,
+    "low_policy_mass":0,
+    "dry_run":false,
+    "bullet_output":"D:\\char10_t\\github\\fairy\\data\\bullet_train_pipeline5.txt",
+    "policy_output":"D:\\char10_t\\github\\fairy\\data\\policy_train_pipeline5.jsonl"
+  }
+}

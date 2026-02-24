@@ -1,0 +1,10 @@
+{
+  "read":2,
+  "kept":2,
+  "updated":1,
+  "missing_game_id":1,
+  "missing_outcomes":0,
+  "invalid_json":0,
+  "dry_run":false,
+  "output":"D:\\char10_t\\github\\fairy\\data\\selfplay_engine.backfilled.jsonl"
+}

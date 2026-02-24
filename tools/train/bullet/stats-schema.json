@@ -1,0 +1,167 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/fairy/tools/train/bullet/stats-schema.json",
+    "title": "Fairy Bullet Pipeline Aggregate Stats",
+    "description": "Schema for run_selfplay_pipeline.py --stats-json output",
+    "type": "object",
+    "required": [
+        "schema_version",
+        "input",
+        "results",
+        "dry_run",
+        "bullet_output",
+        "policy_output",
+        "backfill_stats",
+        "bridge_stats"
+    ],
+    "properties": {
+        "schema_version": {
+            "type": "integer",
+            "const": 1
+        },
+        "input": {
+            "type": "string"
+        },
+        "results": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "dry_run": {
+            "type": "boolean"
+        },
+        "bullet_output": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "policy_output": {
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "backfill_stats": {
+            "anyOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "#/$defs/backfillStats"
+                }
+            ]
+        },
+        "bridge_stats": {
+            "anyOf": [
+                {
+                    "type": "null"
+                },
+                {
+                    "$ref": "#/$defs/bridgeStats"
+                }
+            ]
+        }
+    },
+    "additionalProperties": true,
+    "$defs": {
+        "nonNegInt": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "backfillStats": {
+            "type": "object",
+            "required": [
+                "read",
+                "kept",
+                "updated",
+                "missing_game_id",
+                "missing_outcomes",
+                "invalid_json",
+                "dry_run",
+                "output"
+            ],
+            "properties": {
+                "read": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "kept": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "updated": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "missing_game_id": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "missing_outcomes": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "invalid_json": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "dry_run": {
+                    "type": "boolean"
+                },
+                "output": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": true
+        },
+        "bridgeStats": {
+            "type": "object",
+            "required": [
+                "read",
+                "kept",
+                "skipped",
+                "invalid_json",
+                "invalid_fields",
+                "low_policy_mass",
+                "dry_run",
+                "bullet_output",
+                "policy_output"
+            ],
+            "properties": {
+                "read": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "kept": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "skipped": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "invalid_json": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "invalid_fields": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "low_policy_mass": {
+                    "$ref": "#/$defs/nonNegInt"
+                },
+                "dry_run": {
+                    "type": "boolean"
+                },
+                "bullet_output": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "policy_output": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "additionalProperties": true
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version":1,
+  "input":"D:\\char10_t\\github\\fairy\\data\\selfplay_preflight.jsonl",
+  "results":"D:\\char10_t\\github\\fairy\\data\\game_results_preflight.jsonl",
+  "dry_run":false,
+  "bullet_output":"D:\\char10_t\\github\\fairy\\data\\preflight_bullet_train.txt",
+  "policy_output":"D:\\char10_t\\github\\fairy\\data\\preflight_policy_train.jsonl",
+  "backfill_stats":{
+    "read":1,
+    "kept":1,
+    "updated":1,
+    "missing_game_id":0,
+    "missing_outcomes":0,
+    "invalid_json":0,
+    "dry_run":false,
+    "output":"D:\\char10_t\\github\\fairy\\data\\selfplay_preflight.backfilled.jsonl"
+  },
+  "bridge_stats":{
+    "read":1,
+    "kept":1,
+    "skipped":0,
+    "invalid_json":0,
+    "invalid_fields":0,
+    "low_policy_mass":0,
+    "dry_run":false,
+    "bullet_output":"D:\\char10_t\\github\\fairy\\data\\preflight_bullet_train.txt",
+    "policy_output":"D:\\char10_t\\github\\fairy\\data\\preflight_policy_train.jsonl"
+  }
+}

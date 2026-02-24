@@ -1,0 +1,14 @@
+build/
+.vs/
+.vscode/
+*.user
+*.sln
+*.vcxproj*
+*.dir/
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.exe
+*.pdb

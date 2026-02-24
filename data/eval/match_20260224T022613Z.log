@@ -1,0 +1,19 @@
+Started game 1 of 2 (candidate vs baseline)
+Finished game 1 (candidate vs baseline): 1-0 {White mates}
+Score of candidate vs baseline: 1 - 0 - 0  [1.000] 1
+Started game 2 of 2 (baseline vs candidate)
+Finished game 2 (baseline vs candidate): 1/2-1/2 {Draw by insufficient mating material}
+Score of candidate vs baseline: 1 - 0 - 1  [0.750] 2
+...      candidate playing White: 1 - 0 - 0  [1.000] 1
+...      candidate playing Black: 0 - 0 - 1  [0.500] 1
+...      White vs Black: 1 - 0 - 1  [0.750] 2
+Elo difference: 190.8 +/- nan, LOS: 84.1 %, DrawRatio: 50.0 %
+SPRT: llr 0 (0.0%), lbound -inf, ubound inf
+
+Player: candidate
+   "Draw by insufficient mating material": 1
+   "Win: White mates": 1
+Player: baseline
+   "Draw by insufficient mating material": 1
+   "Loss: White mates": 1
+Finished match
